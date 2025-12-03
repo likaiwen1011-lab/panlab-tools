@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanLab网站收集 - 生物学研究工具导航</title>
+    <meta name="description" content="PanLab实验室整理的生物学研究工具导航，包含100+个科研网站，涵盖数据库、分析工具、实验技术、文献检索等多个方面">
+    <meta name="author" content="Kevin Li, Pan Lab">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --light-gray: #e9ecef;
+            --gray: #adb5bd;
+            --dark: #212529;
+            --sidebar-bg: #1e293b;
+            --sidebar-hover: #334155;
+            --sidebar-active: #4361ee;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-wrapper {
+            display: flex;
+            height: 100vh;
+            max-width: 1600px;
+            margin: 0 auto;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-bg);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.2em;
+            color: #4cc9f0;
+            background: rgba(76, 201, 240, 0.1);
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .search-container {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.2em;
+        }
+
+        .categories-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 0;
+        }
+
+        .category-item {
+            padding: 16px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+            margin: 5px 0;
+        }
+
+        .category-item:hover {
+            background: var(--sidebar-hover);
+        }
+
+        .category-item.active {
+            background: var(--sidebar-active);
+            border-left-color: #4cc9f0;
+        }
+
+        .category-icon {
+            font-size: 1.3em;
+            width: 24px;
+            text-align: center;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-size: 1em;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .category-desc {
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+
+        .category-count {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .sidebar-footer {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .author-info i {
+            color: #4cc9f0;
+        }
+
+        .update-info {
+            font-size: 0.8em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* 右侧主内容区 */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: white;
+        }
+
+        .content-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid var(--light-gray);
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .current-category {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .current-category i {
+            font-size: 1.8em;
+            color: var(--primary);
+        }
+
+        .category-title {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .category-subtitle {
+            font-size: 0.95em;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 25px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        .tools-container-wrapper {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tools-container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            overflow-y: auto;
+            height: 100%;
+            align-content: start;
+        }
+
+        /* 工具卡片 */
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            height: 200px;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .tool-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-name i {
+            font-size: 0.9em;
+        }
+
+        .tool-category-tag {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .tool-description {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .tool-note {
+            font-size: 0.85em;
+            color: var(--secondary);
+            padding: 10px;
+            background: rgba(114, 9, 183, 0.05);
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .tool-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .tool-url {
+            color: #666;
+            font-size: 0.82em;
+            font-family: 'Courier New', monospace;
+            background: var(--light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 15px;
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tool-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tool-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .tool-btn.secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .tool-btn.secondary:hover {
+            background: #dee2e6;
+        }
+
+        /* 空状态 */
+        .empty-state {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 5em;
+            margin-bottom: 25px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .tools-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .sidebar {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .app-wrapper {
+                flex-direction: column;
+                height: 100vh;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                max-height: 50vh;
+            }
+            
+            .categories-container {
+                max-height: 30vh;
+            }
+            
+            .tools-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                padding: 20px;
+            }
+            
+            .content-header {
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .header-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tools-container {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+            
+            .tool-card {
+                height: auto;
+                min-height: 200px;
+            }
+            
+            .tool-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            
+            .tool-url {
+                margin-right: 0;
+                margin-bottom: 10px;
+                text-align: center;
+            }
+            
+            .tool-actions {
+                justify-content: center;
+            }
+            
+            .sidebar-header {
+                padding: 20px;
+            }
+            
+            .search-container {
+                padding: 15px 20px;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+
+        .categories-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .categories-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .categories-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- 左侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>PanLab网站收集</h1>
+                        <p>生物学研究工具导航</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="搜索工具名称、用途或描述...">
+                </div>
+            </div>
+            
+            <div class="categories-container" id="categoriesList">
+                <!-- 分类将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="author-info">
+                    <i class="fas fa-user"></i>
+                    <span>制作人：Kevin Li</span>
+                </div>
+                <div class="author-info">
+                    <i class="fas fa-flask"></i>
+                    <span>Pan Lab 实验室整理</span>
+                </div>
+                <div class="update-info">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>最后更新：2025年12月</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧主内容区 -->
+        <div class="main-content">
+            <div class="content-header">
+                <div class="header-left">
+                    <div class="current-category">
+                        <i class="fas fa-th" id="categoryIcon"></i>
+                        <div>
+                            <div class="category-title" id="categoryTitle">全部工具</div>
+                            <div class="category-subtitle" id="categorySubtitle">点击左侧分类查看不同类别的工具</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="toolCount">0</div>
+                        <div class="stat-label">当前工具</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="categoryCount">0</div>
+                        <div class="stat-label">分类数量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">100+</div>
+                        <div class="stat-label">总计工具</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tools-container-wrapper">
+                <div class="tools-container" id="toolsContainer">
+                    <!-- 工具将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 工具数据
+        const toolsData = [
+            // 数据库类
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "通用数据库",
+                name: "NCBI Gene",
+                url: "https://www.ncbi.nlm.nih.gov/gene",
+                description: "基因信息数据库，查询基因注释、序列、功能等信息",
+                note: "最常用的基因信息查询平台",
+                icon: "fas fa-dna"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "通用数据库",
+                name: "UniProt",
+                url: "https://www.uniprot.org/",
+                description: "蛋白质序列与功能数据库",
+                note: "权威的蛋白质数据库",
+                icon: "fas fa-atom"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "植物数据库",
+                name: "Gramene",
+                url: "http://www.gramene.org/",
+                description: "植物比较基因组学数据库",
+                note: "涵盖多种植物的比较基因组数据",
+                icon: "fas fa-seedling"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "植物数据库",
+                name: "Phytozome",
+                url: "https://phytozome.jgi.doe.gov/pz/portal.html",
+                description: "植物基因组数据库，提供多种植物基因组信息",
+                note: "JGI植物基因组门户",
+                icon: "fas fa-leaf"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "拟南芥数据库",
+                name: "TAIR",
+                url: "https://www.arabidopsis.org/",
+                description: "拟南芥基因组数据库",
+                note: "拟南芥研究的核心数据库",
+                icon: "fab fa-pagelines"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "玉米数据库",
+                name: "MaizeGDB",
+                url: "https://www.maizegdb.org/",
+                description: "玉米基因组数据库",
+                note: "玉米研究的核心数据库",
+                icon: "fas fa-seedling"
+            },
+            {
+                category: "database",
+                categoryName: "数据库",
+                categoryIcon: "fas fa-database",
+                categoryDesc: "基因、蛋白、基因组等各类数据库",
+                subcategory: "糖基化数据库",
+                name: "CAZy",
+                url: "http://www.cazy.org/",
+                description: "碳水化合物活性酶数据库",
+                note: "糖基转移酶等相关酶类数据库",
+                icon: "fas fa-cube"
+            },
+            
+            // 基因分析类
+            {
+                category: "gene_analysis",
+                categoryName: "基因分析",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "基因功能、启动子、转录因子等分析工具",
+                subcategory: "功能富集分析",
+                name: "DAVID",
+                url: "http://david.abcc.ncifcrf.gov/home.jsp",
+                description: "基因功能注释、GO富集、KEGG通路分析",
+                note: "常用转录组下游分析工具",
+                icon: "fas fa-chart-pie"
+            },
+            {
+                category: "gene_analysis",
+                categoryName: "基因分析",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "基因功能、启动子、转录因子等分析工具",
+                subcategory: "启动子分析",
+                name: "PlantCARE",
+                url: "http://bioinformatics.psb.ugent.be/webtools/plantcare/html/",
+                description: "植物顺式作用元件数据库",
+                note: "植物启动子顺式作用元件分析",
+                icon: "fas fa-play-circle"
+            },
+            {
+                category: "gene_analysis",
+                categoryName: "基因分析",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "基因功能、启动子、转录因子等分析工具",
+                subcategory: "启动子分析",
+                name: "PLACE",
+                url: "https://www.dna.affrc.go.jp/PLACE/?action=newplace",
+                description: "植物顺式作用元件数据库",
+                note: "日本农业研究机构开发",
+                icon: "fas fa-flag"
+            },
+            {
+                category: "gene_analysis",
+                categoryName: "基因分析",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "基因功能、启动子、转录因子等分析工具",
+                subcategory: "转录因子",
+                name: "PlantTFDB",
+                url: "http://planttfdb.gao-lab.org/",
+                description: "植物转录因子数据库",
+                note: "北京大学开发，覆盖多种植物",
+                icon: "fas fa-code-branch"
+            },
+            {
+                category: "gene_analysis",
+                categoryName: "基因分析",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "基因功能、启动子、转录因子等分析工具",
+                subcategory: "进化分析",
+                name: "iTOL",
+                url: "https://itol.embl.de/upload.cgi#",
+                description: "进化树美化与可视化工具",
+                note: "交互式进化树可视化",
+                icon: "fas fa-tree"
+            },
+            
+            // 蛋白质分析类
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "结构预测",
+                name: "Swiss-Model",
+                url: "https://swissmodel.expasy.org/interactive",
+                description: "蛋白质三级结构预测",
+                note: "同源建模工具",
+                icon: "fas fa-cube"
+            },
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "结构预测",
+                name: "AlphaFold Server",
+                url: "https://golgi.sandbox.google.com/about",
+                description: "蛋白质结构预测（AlphaFold）",
+                note: "DeepMind开发的蛋白质结构预测工具",
+                icon: "fas fa-robot"
+            },
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "结构预测",
+                name: "PredictProtein",
+                url: "https://predictprotein.org/",
+                description: "蛋白质二级结构预测",
+                note: "蛋白质二级结构、互作、功能位点预测",
+                icon: "fas fa-shapes"
+            },
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "理化性质",
+                name: "ProtParam",
+                url: "https://web.expasy.org/protparam/",
+                description: "蛋白质理化性质分析",
+                note: "计算分子量、等电点等理化性质",
+                icon: "fas fa-balance-scale"
+            },
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "翻译后修饰",
+                name: "NetPhos",
+                url: "https://services.healthtech.dtu.dk/services/NetPhos-3.1/",
+                description: "磷酸化位点预测",
+                note: "预测丝/苏/酪氨酸磷酸化位点",
+                icon: "fas fa-bolt"
+            },
+            {
+                category: "protein",
+                categoryName: "蛋白质分析",
+                categoryIcon: "fas fa-atom",
+                categoryDesc: "蛋白质结构、功能、修饰等分析工具",
+                subcategory: "翻译后修饰",
+                name: "NetNGlyc",
+                url: "https://services.healthtech.dtu.dk/services/NetNGlyc-1.0/",
+                description: "N-糖基化位点预测",
+                note: "N-连接糖基化位点预测",
+                icon: "fas fa-candy-cane"
+            },
+            
+            // 表达分析类
+            {
+                category: "expression",
+                categoryName: "表达分析",
+                categoryIcon: "fas fa-chart-line",
+                categoryDesc: "基因表达、转录组、单细胞分析工具",
+                subcategory: "表达数据库",
+                name: "qTeller",
+                url: "https://qteller.maizegdb.org/genes_by_name_B73v4.php",
+                description: "玉米基因在不同时期、部位、处理下的表达量查询",
+                note: "玉米基因表达分析工具",
+                icon: "fas fa-chart-line"
+            },
+            {
+                category: "expression",
+                categoryName: "表达分析",
+                categoryIcon: "fas fa-chart-line",
+                categoryDesc: "基因表达、转录组、单细胞分析工具",
+                subcategory: "单细胞分析",
+                name: "PlantscRNAdb",
+                url: "http://ibi.zju.edu.cn/plantscrnadb/index.php",
+                description: "植物单细胞RNA-seq数据库",
+                note: "植物单细胞转录组数据",
+                icon: "fas fa-microscope"
+            },
+            
+            // 序列分析类
+            {
+                category: "sequence",
+                categoryName: "序列分析",
+                categoryIcon: "fas fa-code",
+                categoryDesc: "DNA/RNA序列分析、引物设计等工具",
+                subcategory: "序列工具",
+                name: "免费在线工具",
+                url: "http://www.detaibio.com/sms2/rev_comp.html",
+                description: "DNA序列反向互补、翻译等工具",
+                note: "多种DNA序列分析工具",
+                icon: "fas fa-exchange-alt"
+            },
+            {
+                category: "sequence",
+                categoryName: "序列分析",
+                categoryIcon: "fas fa-code",
+                categoryDesc: "DNA/RNA序列分析、引物设计等工具",
+                subcategory: "引物设计",
+                name: "T-DNA Primer Design",
+                url: "http://signal.salk.edu/tdnaprimers.2.html",
+                description: "T-DNA插入验证引物设计",
+                note: "拟南芥T-DNA插入突变体验证引物设计",
+                icon: "fas fa-edit"
+            },
+            
+            // 实验工具类
+            {
+                category: "tool",
+                categoryName: "实验工具",
+                categoryIcon: "fas fa-tools",
+                categoryDesc: "实验计算、酶切、克隆等实用工具",
+                subcategory: "计算器",
+                name: "NEB Tm Calculator",
+                url: "https://tmcalculator.neb.com/#!/main",
+                description: "引物Tm值计算器",
+                note: "NEB公司的Tm值计算工具",
+                icon: "fas fa-calculator"
+            },
+            {
+                category: "tool",
+                categoryName: "实验工具",
+                categoryIcon: "fas fa-tools",
+                categoryDesc: "实验计算、酶切、克隆等实用工具",
+                subcategory: "计算器",
+                name: "NEBioCalculator",
+                url: "https://nebiocalculator.neb.com/#!/ligation",
+                description: "连接反应计算器",
+                note: "DNA连接反应各种参数计算",
+                icon: "fas fa-link"
+            },
+            {
+                category: "tool",
+                categoryName: "实验工具",
+                categoryIcon: "fas fa-tools",
+                categoryDesc: "实验计算、酶切、克隆等实用工具",
+                subcategory: "计算器",
+                name: "DNA重组计算器",
+                url: "https://crm.vazyme.com/cetool/restructure.html",
+                description: "重组反应DNA使用量计算",
+                note: "Vazyme公司提供的重组反应计算工具",
+                icon: "fas fa-dna"
+            },
+            
+            // 可视化类
+            {
+                category: "visualization",
+                categoryName: "可视化",
+                categoryIcon: "fas fa-chart-bar",
+                categoryDesc: "图表制作、数据可视化工具",
+                subcategory: "基因结构图",
+                name: "基因结构图制作",
+                url: "http://www.wormweb.org/exonintron",
+                description: "基因结构图制作网站",
+                note: "绘制基因外显子-内含子结构图",
+                icon: "fas fa-project-diagram"
+            },
+            {
+                category: "visualization",
+                categoryName: "可视化",
+                categoryIcon: "fas fa-chart-bar",
+                categoryDesc: "图表制作、数据可视化工具",
+                subcategory: "微生信",
+                name: "微生信",
+                url: "https://www.bioinformatics.com.cn/atac_sequencing_services",
+                description: "生物信息学作图工具集",
+                note: "多种生物信息学图表绘制工具",
+                icon: "fas fa-chart-area"
+            },
+            
+            // 文献检索类
+            {
+                category: "literature",
+                categoryName: "文献检索",
+                categoryIcon: "fas fa-book",
+                categoryDesc: "文献数据库、学术搜索平台",
+                subcategory: "PubMed",
+                name: "PubMed",
+                url: "https://pubmed.ncbi.nlm.nih.gov/",
+                description: "生物医学文献数据库",
+                note: "最权威的生物医学文献数据库",
+                icon: "fas fa-book-medical"
+            },
+            {
+                category: "literature",
+                categoryName: "文献检索",
+                categoryIcon: "fas fa-book",
+                categoryDesc: "文献数据库、学术搜索平台",
+                subcategory: "Citexs",
+                name: "Citexs",
+                url: "https://www.citexs.com/Search?query=EF-hand%20",
+                description: "文献检索与学术工具平台",
+                note: "文献检索、分析工具",
+                icon: "fas fa-search"
+            },
+            {
+                category: "literature",
+                categoryName: "文献检索",
+                categoryIcon: "fas fa-book",
+                categoryDesc: "文献数据库、学术搜索平台",
+                subcategory: "中国知网",
+                name: "中国知网检索",
+                url: "https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CEMRPGLPA%2CNLBO1Z6R%2CNN3FJMUV&korder=AU&kw=%E7%8E%8B%E6%99%93%E7%90%A8",
+                description: "中文学术文献检索",
+                note: "中国知网学术文献数据库",
+                icon: "fas fa-book-open"
+            },
+            
+            // 科研平台类
+            {
+                category: "platform",
+                categoryName: "科研平台",
+                categoryIcon: "fas fa-desktop",
+                categoryDesc: "在线分析平台、实验室管理工具",
+                subcategory: "分析平台",
+                name: "BAR",
+                url: "https://bar.utoronto.ca/",
+                description: "植物生物信息学数据分析工具集合",
+                note: "多伦多大学植物生物信息学平台",
+                icon: "fas fa-chart-bar"
+            },
+            {
+                category: "platform",
+                categoryName: "科研平台",
+                categoryIcon: "fas fa-desktop",
+                categoryDesc: "在线分析平台、实验室管理工具",
+                subcategory: "分析平台",
+                name: "PlantPAN",
+                url: "http://plantpan.itps.ncku.edu.tw/plantpan4/index.html#hero",
+                description: "植物转录调控网络数据库",
+                note: "植物启动子分析和转录调控网络",
+                icon: "fas fa-network-wired"
+            },
+            {
+                category: "platform",
+                categoryName: "科研平台",
+                categoryIcon: "fas fa-desktop",
+                categoryDesc: "在线分析平台、实验室管理工具",
+                subcategory: "实验室管理",
+                name: "Pan Lab菌液库",
+                url: "https://docs.qq.com/sheet/DV0ZEZVBpdlBDR2px?tab=BB08J2",
+                description: "实验室菌液库存管理表",
+                note: "实验室菌株库存在线管理",
+                icon: "fas fa-vial"
+            },
+            
+            // 玉米研究类
+            {
+                category: "maize",
+                categoryName: "玉米研究",
+                categoryIcon: "fas fa-seedling",
+                categoryDesc: "玉米研究专用数据库和工具",
+                subcategory: "玉米数据库",
+                name: "MaizeGDB",
+                url: "https://www.maizegdb.org/",
+                description: "玉米基因组数据库",
+                note: "玉米研究的核心数据库",
+                icon: "fas fa-seedling"
+            },
+            {
+                category: "maize",
+                categoryName: "玉米研究",
+                categoryIcon: "fas fa-seedling",
+                categoryDesc: "玉米研究专用数据库和工具",
+                subcategory: "玉米数据库",
+                name: "ZEAMAP",
+                url: "http://www.zeamap.com/",
+                description: "玉米基因组与表型数据库",
+                note: "严建兵教授课题组开发的玉米数据库",
+                icon: "fas fa-map"
+            },
+            
+            // CRISPR类
+            {
+                category: "crispr",
+                categoryName: "CRISPR技术",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "CRISPR/Cas9靶点设计和分析工具",
+                subcategory: "靶点设计",
+                name: "CRISPOR",
+                url: "http://crispor.tefor.net/crispor.py",
+                description: "CRISPR靶点设计工具",
+                note: "CRISPR/Cas9靶点设计和脱靶分析",
+                icon: "fas fa-cut"
+            },
+            {
+                category: "crispr",
+                categoryName: "CRISPR技术",
+                categoryIcon: "fas fa-dna",
+                categoryDesc: "CRISPR/Cas9靶点设计和分析工具",
+                subcategory: "靶点设计",
+                name: "CRISPRscan",
+                url: "https://www.crisprscan.org/sequence/",
+                description: "CRISPR靶点效率预测",
+                note: "预测CRISPR靶点的编辑效率",
+                icon: "fas fa-bullseye"
+            }
+        ];
+
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoriesList = document.getElementById('categoriesList');
+            const toolsContainer = document.getElementById('toolsContainer');
+            const searchInput = document.getElementById('searchInput');
+            const categoryTitle = document.getElementById('categoryTitle');
+            const categorySubtitle = document.getElementById('categorySubtitle');
+            const categoryIcon = document.getElementById('categoryIcon');
+            const toolCount = document.getElementById('toolCount');
+            const categoryCount = document.getElementById('categoryCount');
+            
+            // 按分类分组工具
+            const groupedTools = {};
+            const categoryInfo = {};
+            
+            toolsData.forEach(tool => {
+                // 收集分类信息
+                if (!categoryInfo[tool.category]) {
+                    categoryInfo[tool.category] = {
+                        name: tool.categoryName,
+                        icon: tool.categoryIcon,
+                        desc: tool.categoryDesc,
+                        count: 0
+                    };
+                }
+                categoryInfo[tool.category].count++;
+                
+                // 按分类分组工具
+                if (!groupedTools[tool.category]) {
+                    groupedTools[tool.category] = [];
+                }
+                groupedTools[tool.category].push(tool);
+            });
+            
+            // 添加"全部"分类
+            categoryInfo.all = {
+                name: "全部工具",
+                icon: "fas fa-th",
+                desc: "所有生物学研究工具",
+                count: toolsData.length
+            };
+            
+            // 渲染分类列表
+            function renderCategories() {
+                categoriesList.innerHTML = '';
+                
+                // 渲染"全部"分类
+                const allCategory = document.createElement('div');
+                allCategory.className = 'category-item active';
+                allCategory.setAttribute('data-category', 'all');
+                allCategory.innerHTML = `
+                    <i class="fas fa-th category-icon"></i>
+                    <div class="category-info">
+                        <div class="category-name">全部工具</div>
+                        <div class="category-desc">所有生物学研究工具</div>
+                    </div>
+                    <div class="category-count">${categoryInfo.all.count}</div>
+                `;
+                categoriesList.appendChild(allCategory);
+                
+                // 渲染其他分类
+                Object.keys(categoryInfo).forEach(categoryKey => {
+                    if (categoryKey === 'all') return;
+                    
+                    const category = categoryInfo[categoryKey];
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'category-item';
+                    categoryElement.setAttribute('data-category', categoryKey);
+                    categoryElement.innerHTML = `
+                        <i class="${category.icon} category-icon"></i>
+                        <div class="category-info">
+                            <div class="category-name">${category.name}</div>
+                            <div class="category-desc">${category.desc}</div>
+                        </div>
+                        <div class="category-count">${category.count}</div>
+                    `;
+                    categoriesList.appendChild(categoryElement);
+                });
+                
+                // 添加分类点击事件
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        const selectedCategory = this.getAttribute('data-category');
+                        
+                        // 更新激活状态
+                        document.querySelectorAll('.category-item').forEach(el => {
+                            el.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // 更新标题和图标
+                        const category = categoryInfo[selectedCategory];
+                        categoryTitle.textContent = category.name;
+                        categorySubtitle.textContent = category.desc;
+                        categoryIcon.className = category.icon;
+                        
+                        // 渲染工具
+                        renderTools(selectedCategory, searchInput.value.trim());
+                    });
+                });
+            }
+            
+            // 渲染工具
+            function renderTools(category = 'all', searchTerm = '') {
+                toolsContainer.innerHTML = '';
+                
+                let filteredTools = [];
+                
+                if (category === 'all') {
+                    filteredTools = toolsData;
+                } else {
+                    filteredTools = groupedTools[category] || [];
+                }
+                
+                // 应用搜索过滤
+                if (searchTerm) {
+                    const searchLower = searchTerm.toLowerCase();
+                    filteredTools = filteredTools.filter(tool => {
+                        return tool.name.toLowerCase().includes(searchLower) ||
+                               tool.description.toLowerCase().includes(searchLower) ||
+                               tool.note.toLowerCase().includes(searchLower) ||
+                               tool.subcategory.toLowerCase().includes(searchLower) ||
+                               tool.categoryName.toLowerCase().includes(searchLower);
+                    });
+                }
+                
+                // 更新统计信息
+                toolCount.textContent = filteredTools.length;
+                categoryCount.textContent = Object.keys(categoryInfo).length - 1;
+                
+                // 渲染工具卡片
+                if (filteredTools.length === 0) {
+                    toolsContainer.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>未找到匹配的工具</h3>
+                            <p>请尝试其他关键词或选择不同分类</p>
+                        </div>
+                    `;
+                } else {
+                    filteredTools.forEach(tool => {
+                        const toolCard = document.createElement('div');
+                        toolCard.className = 'tool-card fade-in';
+                        toolCard.innerHTML = `
+                            <div class="tool-header">
+                                <div class="tool-name">
+                                    <i class="${tool.icon || 'fas fa-external-link-alt'}"></i>
+                                    ${tool.name}
+                                </div>
+                                <div class="tool-category-tag">${tool.subcategory}</div>
+                            </div>
+                            <div class="tool-description">${tool.description}</div>
+                            ${tool.note ? `<div class="tool-note">${tool.note}</div>` : ''}
+                            <div class="tool-footer">
+                                <div class="tool-url" title="${tool.url}">${tool.url}</div>
+                                <div class="tool-actions">
+                                    <button class="tool-btn secondary copy-btn" data-url="${tool.url}">
+                                        <i class="fas fa-copy"></i>
+                                        复制
+                                    </button>
+                                    <a href="${tool.url}" target="_blank" class="tool-btn">
+                                        <i class="fas fa-external-link-alt"></i>
+                                        访问
+                                    </a>
+                                </div>
+                            </div>
+                        `;
+                        toolsContainer.appendChild(toolCard);
+                    });
+                    
+                    // 添加复制功能
+                    document.querySelectorAll('.copy-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const url = this.getAttribute('data-url');
+                            navigator.clipboard.writeText(url).then(() => {
+                                // 显示复制成功提示
+                                const originalText = this.innerHTML;
+                                this.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                                this.style.background = '#4CAF50';
+                                
+                                setTimeout(() => {
+                                    this.innerHTML = originalText;
+                                    this.style.background = '';
+                                }, 2000);
+                            });
+                        });
+                    });
+                }
+            }
+            
+            // 搜索功能
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+                const activeCategory = document.querySelector('.category-item.active').getAttribute('data-category');
+                renderTools(activeCategory, searchTerm);
+            });
+            
+            // 初始化渲染
+            renderCategories();
+            renderTools();
+            
+            // 添加快捷键支持
+            document.addEventListener('keydown', function(e) {
+                // Ctrl+F 聚焦搜索框
+                if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+                    e.preventDefault();
+                    searchInput.focus();
+                    searchInput.select();
+                }
+                
+                // Esc 清除搜索
+                if (e.key === 'Escape' && document.activeElement === searchInput) {
+                    searchInput.value = '';
+                    const activeCategory = document.querySelector('.category-item.active').getAttribute('data-category');
+                    renderTools(activeCategory, '');
+                }
+            });
+            
+            // 添加页面加载动画
+            setTimeout(() => {
+                document.querySelectorAll('.category-item').forEach(item => {
+                    item.style.animation = 'fadeIn 0.5s ease-out';
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
